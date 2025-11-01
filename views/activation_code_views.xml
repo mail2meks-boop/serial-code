@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_activation_code_list" model="ir.ui.view">
+        <field name="name">activation.code.list</field>
+        <field name="model">activation.code</field>
+        <field name="arch" type="xml">
+            <list string="Activation Codes" decoration-success="state=='active'" 
+                  decoration-info="state=='verified'" decoration-danger="state=='blocked'"
+                  decoration-muted="state=='draft'">
+                <field name="serial_number"/>
+                <field name="serial_code"/>
+                <field name="activation_code"/>
+                <field name="state" widget="badge" 
+                       decoration-success="state=='active'" 
+                       decoration-info="state=='verified'"
+                       decoration-danger="state=='blocked'"
+                       decoration-warning="state=='draft'"/>
+                <field name="is_active" widget="boolean_toggle"/>
+                <field name="verification_count"/>
+                <field name="max_verification"/>
+                <field name="activation_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_activation_code_form" model="ir.ui.view">
+        <field name="name">activation.code.form</field>
+        <field name="model">activation.code</field>
+        <field name="arch" type="xml">
+            <form string="Activation Code">
+                <header>
+                    <button name="action_activate" string="Activate" type="object" 
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_deactivate" string="Deactivate" type="object" 
+                            class="btn-secondary" invisible="state not in ['active', 'verified']"/>
+                    <button name="action_block" string="Block" type="object" 
+                            class="btn-danger" invisible="state == 'blocked'"
+                            confirm="Are you sure you want to block this code?"/>
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="draft,active,verified,blocked"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                            <field name="active" widget="boolean_button" options='{"terminology": "archive"}'/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="serial_number" readonly="1"/>
+                            <field name="serial_code" readonly="1"/>
+                            <field name="activation_code" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="is_active" widget="boolean_toggle"/>
+                            <field name="activation_date" readonly="1"/>
+                            <field name="verification_count" readonly="1"/>
+                            <field name="max_verification"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Verifications" name="verifications">
+                            <field name="verification_ids" readonly="1">
+                                <list>
+                                    <field name="verification_date"/>
+                                    <field name="customer_name"/>
+                                    <field name="customer_email"/>
+                                    <field name="customer_phone"/>
+                                    <field name="ip_address"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Add notes here..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_activation_code_search" model="ir.ui.view">
+        <field name="name">activation.code.search</field>
+        <field name="model">activation.code</field>
+        <field name="arch" type="xml">
+            <search string="Search Activation Codes">
+                <field name="serial_code"/>
+                <field name="activation_code"/>
+                <field name="serial_number"/>
+                <separator/>
+                <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
+                <filter string="Active" name="active" domain="[('state','=','active')]"/>
+                <filter string="Verified" name="verified" domain="[('state','=','verified')]"/>
+                <filter string="Blocked" name="blocked" domain="[('state','=','blocked')]"/>
+                <separator/>
+                <filter string="Is Active" name="is_active" domain="[('is_active','=',True)]"/>
+                <filter string="Not Active" name="not_active" domain="[('is_active','=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by':'state'}"/>
+                    <filter string="Activation Date" name="group_activation_date" context="{'group_by':'activation_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_activation_code" model="ir.actions.act_window">
+        <field name="name">Activation Codes</field>
+        <field name="res_model">activation.code</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first activation code
+            </p>
+            <p>
+                Click the create button to generate a new activation code with a unique serial number.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_activation_root" name="Activation Codes" sequence="10"/>
+    <menuitem id="menu_activation_codes" name="Activation Codes" 
+              parent="menu_activation_root" action="action_activation_code" sequence="10"/>
+</odoo>

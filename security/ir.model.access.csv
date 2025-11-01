@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_activation_code_user,activation.code.user,model_activation_code,base.group_user,1,1,1,0
+access_activation_code_manager,activation.code.manager,model_activation_code,base.group_system,1,1,1,1
+access_activation_verification_user,activation.verification.user,model_activation_verification,base.group_user,1,0,0,0
+access_activation_verification_manager,activation.verification.manager,model_activation_verification,base.group_system,1,1,1,1
+access_bulk_activate_wizard,bulk.activate.wizard,model_bulk_activate_wizard,base.group_user,1,1,1,1

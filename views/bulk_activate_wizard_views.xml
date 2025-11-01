@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bulk_activate_wizard_form" model="ir.ui.view">
+        <field name="name">bulk.activate.wizard.form</field>
+        <field name="model">bulk.activate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Activate Codes">
+                <group>
+                    <group>
+                        <field name="start_id"/>
+                        <field name="end_id"/>
+                    </group>
+                    <group>
+                        <field name="total_count" readonly="1"/>
+                    </group>
+                </group>
+                <group>
+                    <p class="text-muted">
+                        This will activate all codes within the specified serial number range (inclusive).
+                        Only codes in 'Draft' state will be activated.
+                    </p>
+                </group>
+                <footer>
+                    <button name="action_bulk_activate" string="Activate Existing" 
+                            type="object" class="btn-primary"/>
+                    <button name="action_bulk_generate_and_activate" 
+                            string="Generate &amp; Activate" 
+                            type="object" class="btn-success"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bulk_activate_wizard" model="ir.actions.act_window">
+        <field name="name">Bulk Activate</field>
+        <field name="res_model">bulk.activate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_bulk_activate" name="Bulk Activate" 
+              parent="menu_activation_root" 
+              action="action_bulk_activate_wizard" 
+              sequence="30"/>
+</odoo>

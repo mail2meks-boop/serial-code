@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_activation_verification_list" model="ir.ui.view">
+        <field name="name">activation.verification.list</field>
+        <field name="model">activation.verification</field>
+        <field name="arch" type="xml">
+            <list string="Activation Verifications" create="false" edit="false">
+                <field name="verification_date"/>
+                <field name="serial_code"/>
+                <field name="activation_code"/>
+                <field name="customer_name"/>
+                <field name="customer_email"/>
+                <field name="customer_phone"/>
+                <field name="ip_address"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_activation_verification_form" model="ir.ui.view">
+        <field name="name">activation.verification.form</field>
+        <field name="model">activation.verification</field>
+        <field name="arch" type="xml">
+            <form string="Activation Verification" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="activation_code_id"/>
+                            <field name="serial_code"/>
+                            <field name="activation_code"/>
+                            <field name="verification_date"/>
+                        </group>
+                        <group>
+                            <field name="customer_name"/>
+                            <field name="customer_email" widget="email"/>
+                            <field name="customer_phone" widget="phone"/>
+                            <field name="ip_address"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes" placeholder="Add notes here..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_activation_verification_search" model="ir.ui.view">
+        <field name="name">activation.verification.search</field>
+        <field name="model">activation.verification</field>
+        <field name="arch" type="xml">
+            <search string="Search Verifications">
+                <field name="customer_name"/>
+                <field name="customer_email"/>
+                <field name="serial_code"/>
+                <field name="activation_code"/>
+                <separator/>
+                <filter string="Today" name="today" 
+                        domain="[('verification_date','&gt;=',context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Last 7 Days" name="last_7_days" 
+                        domain="[('verification_date','&gt;=',(context_today()-datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Last 30 Days" name="last_30_days" 
+                        domain="[('verification_date','&gt;=',(context_today()-datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Customer" name="group_customer" context="{'group_by':'customer_name'}"/>
+                    <filter string="Verification Date" name="group_date" context="{'group_by':'verification_date'}"/>
+                    <filter string="Activation Code" name="group_code" context="{'group_by':'activation_code_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_activation_verification" model="ir.actions.act_window">
+        <field name="name">Verifications</field>
+        <field name="res_model">activation.verification</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No verifications yet
+            </p>
+            <p>
+                Customer verifications will appear here when they verify their activation codes on the website.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_activation_verifications" name="Verifications" 
+              parent="menu_activation_root" action="action_activation_verification" sequence="20"/>
+</odoo>

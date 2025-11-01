@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bulk Activate Wizard Form View -->
+    <record id="view_bulk_activate_wizard_form" model="ir.ui.view">
+        <field name="name">bulk.activate.wizard.form</field>
+        <field name="model">bulk.activate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Operations">
+                <group>
+                    <field name="operation_type" widget="radio"/>
+                </group>
+                
+                <group invisible="not show_count">
+                    <field name="show_count" invisible="1"/>
+                    <field name="count" 
+                           string="Number of Codes"
+                           help="Enter the number of codes to generate (max: 50,000)"/>
+                </group>
+                
+                <group invisible="not show_range">
+                    <field name="show_range" invisible="1"/>
+                    <group>
+                        <field name="start_id"/>
+                        <field name="end_id"/>
+                    </group>
+                    <group>
+                        <field name="total_count" readonly="1"/>
+                    </group>
+                </group>
+                
+                <group>
+                    <div class="alert alert-info" role="alert" invisible="operation_type != 'generate'">
+                        <i class="fa fa-info-circle"/> This will generate new activation codes in <strong>Draft</strong> state.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="operation_type != 'activate'">
+                        <i class="fa fa-exclamation-triangle"/> This will activate all codes within the specified serial number range (inclusive). Only codes in 'Draft' state will be activated.
+                    </div>
+                    <div class="alert alert-success" role="alert" invisible="operation_type != 'generate_activate'">
+                        <i class="fa fa-check-circle"/> This will generate new activation codes and activate them immediately.
+                    </div>
+                </group>
+                
+                <footer>
+                    <button name="action_execute" string="Execute" 
+                            type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Bulk Generate Wizard Form View -->
+    <record id="view_bulk_generate_wizard_form" model="ir.ui.view">
+        <field name="name">bulk.generate.wizard.form</field>
+        <field name="model">bulk.generate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Generate Activation Codes">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="count" string="Number of Codes"/>
+                            <field name="next_serial" string="Next Available Serial" readonly="1" 
+                                   help="This is the next available serial number if you leave 'Starting Serial' empty"/>
+                        </group>
+                        <group>
+                            <field name="start_serial" 
+                                   placeholder="Leave empty for auto-generation"
+                                   help="Starting serial number. Leave empty to continue from last serial."/>
+                            <field name="auto_activate" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Information">
+                            <group>
+                                <div class="alert alert-info" role="alert">
+                                    <h5><i class="fa fa-info-circle"/> How it works:</h5>
+                                    <ul class="mb-0">
+                                        <li><strong>Number of Codes:</strong> Enter how many codes you want to generate (1 to 50,000)</li>
+                                        <li><strong>Starting Serial:</strong> Leave empty to auto-continue from the last serial number, or specify a custom starting point</li>
+                                        <li><strong>Auto Activate:</strong> Enable to activate codes immediately, or disable to create them in Draft state</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="alert alert-success" role="alert">
+                                    <h5><i class="fa fa-bolt"/> Performance:</h5>
+                                    <p class="mb-0">
+                                        • 1,000 codes: ~2-5 seconds<br/>
+                                        • 5,000 codes: ~10-20 seconds<br/>
+                                        • 10,000 codes: ~20-40 seconds<br/>
+                                        • 50,000 codes: ~2-3 minutes
+                                    </p>
+                                </div>
+                                
+                                <div class="alert alert-warning" role="alert">
+                                    <h5><i class="fa fa-shield"/> Uniqueness Guarantee:</h5>
+                                    <p class="mb-0">
+                                        All generated serial codes and activation codes are guaranteed to be unique. 
+                                        The system checks against existing codes before generation.
+                                    </p>
+                                </div>
+                            </group>
+                        </page>
+                        
+                        <page string="Examples">
+                            <div class="row mt16">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5>Example 1: Generate 5000 Codes</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <p><strong>Settings:</strong></p>
+                                            <p>• Count: 5000<br/>
+                                            • Starting Serial: (empty)<br/>
+                                            • Auto Activate: Yes</p>
+                                            <hr/>
+                                            <p><strong>Result:</strong></p>
+                                            <p class="text-success">
+                                                Generates 5000 codes starting from the next available serial number,
+                                                all activated and ready to use.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5>Example 2: Generate 10000 Draft Codes</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <p><strong>Settings:</strong></p>
+                                            <p>• Count: 10000<br/>
+                                            • Starting Serial: 50001<br/>
+                                            • Auto Activate: No</p>
+                                            <hr/>
+                                            <p><strong>Result:</strong></p>
+                                            <p class="text-success">
+                                                Generates 10000 codes from serial 50001 to 60000 in Draft state.
+                                                You can activate them later using the bulk activate wizard.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="action_generate" string="Generate Codes" 
+                            type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_bulk_activate_wizard" model="ir.actions.act_window">
+        <field name="name">Bulk Operations</field>
+        <field name="res_model">bulk.activate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_bulk_generate_wizard" model="ir.actions.act_window">
+        <field name="name">Bulk Generate Codes</field>
+        <field name="res_model">bulk.generate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_bulk_operations" name="Bulk Operations" 
+              parent="menu_activation_root" 
+              sequence="30"/>
+    
+    <menuitem id="menu_bulk_generate" 
+              name="Generate Codes" 
+              parent="menu_bulk_operations" 
+              action="action_bulk_generate_wizard" 
+              sequence="10"/>
+    
+    <menuitem id="menu_bulk_activate" 
+              name="Activate/Manage Codes" 
+              parent="menu_bulk_operations" 
+              action="action_bulk_activate_wizard" 
+              sequence="20"/>
+</odoo>

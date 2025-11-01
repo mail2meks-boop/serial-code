@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="verification_page" name="Activation Code Verification">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="s_cover parallax s_parallax_is_fixed pt96 pb96" 
+                         data-scroll-background-ratio="1" 
+                         style="background-image: none; background-color: rgb(245, 247, 250);">
+                    <span class="s_parallax_bg oe_img_bg" 
+                          style="background-position: 50% 0; background-image: url('/web/image/website.s_cover_default');">
+                    </span>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-8 offset-lg-2">
+                                <div class="card shadow-lg">
+                                    <div class="card-header bg-primary text-white text-center py-4">
+                                        <h1 class="mb-0">
+                                            <i class="fa fa-shield me-2"></i>
+                                            Activation Code Verification
+                                        </h1>
+                                    </div>
+                                    <div class="card-body p-5">
+                                        <div id="verification-form">
+                                            <p class="lead text-center mb-4">
+                                                Please enter your activation details to verify your product.
+                                            </p>
+                                            
+                                            <form id="activationForm">
+                                                <div class="mb-3">
+                                                    <label for="serial_code" class="form-label">
+                                                        <i class="fa fa-barcode me-1"></i>Serial Code
+                                                    </label>
+                                                    <input type="text" 
+                                                           class="form-control form-control-lg" 
+                                                           id="serial_code" 
+                                                           name="serial_code" 
+                                                           placeholder="20020011XXXXXXXX" 
+                                                           required="required"/>
+                                                    <small class="form-text text-muted">
+                                                        16-digit serial code starting with 20020011
+                                                    </small>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="activation_code" class="form-label">
+                                                        <i class="fa fa-key me-1"></i>Activation Code
+                                                    </label>
+                                                    <input type="text" 
+                                                           class="form-control form-control-lg" 
+                                                           id="activation_code" 
+                                                           name="activation_code" 
+                                                           placeholder="XXXX-XXXX-XXXX-XXXX" 
+                                                           required="required"/>
+                                                    <small class="form-text text-muted">
+                                                        16-character activation code (format: XXXX-XXXX-XXXX-XXXX)
+                                                    </small>
+                                                </div>
+
+                                                <hr class="my-4"/>
+
+                                                <h5 class="mb-3">Customer Information</h5>
+
+                                                <div class="mb-3">
+                                                    <label for="customer_name" class="form-label">
+                                                        <i class="fa fa-user me-1"></i>Full Name
+                                                    </label>
+                                                    <input type="text" 
+                                                           class="form-control" 
+                                                           id="customer_name" 
+                                                           name="customer_name" 
+                                                           placeholder="John Doe" 
+                                                           required="required"/>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="customer_email" class="form-label">
+                                                        <i class="fa fa-envelope me-1"></i>Email Address
+                                                    </label>
+                                                    <input type="email" 
+                                                           class="form-control" 
+                                                           id="customer_email" 
+                                                           name="customer_email" 
+                                                           placeholder="john@example.com" 
+                                                           required="required"/>
+                                                </div>
+
+                                                <div class="mb-4">
+                                                    <label for="customer_phone" class="form-label">
+                                                        <i class="fa fa-phone me-1"></i>Phone Number (Optional)
+                                                    </label>
+                                                    <input type="tel" 
+                                                           class="form-control" 
+                                                           id="customer_phone" 
+                                                           name="customer_phone" 
+                                                           placeholder="+1234567890"/>
+                                                </div>
+
+                                                <div class="alert alert-info" role="alert">
+                                                    <i class="fa fa-info-circle me-2"></i>
+                                                    <strong>Note:</strong> Each activation code can be verified up to 3 times.
+                                                </div>
+
+                                                <div class="d-grid">
+                                                    <button type="submit" 
+                                                            class="btn btn-primary btn-lg" 
+                                                            id="submitBtn">
+                                                        <i class="fa fa-check-circle me-2"></i>
+                                                        Verify Activation Code
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                        <div id="result-message" class="mt-4" style="display: none;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="text-center mt-4">
+                                    <p class="text-muted">
+                                        <i class="fa fa-question-circle me-1"></i>
+                                        Need help? Contact our 
+                                        <a href="/contactus">support team</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>
